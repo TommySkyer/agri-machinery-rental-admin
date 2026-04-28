@@ -52,6 +52,10 @@ const statusMap = {
   maintenance: { text: '维修中', type: 'danger' },
 }
 
+function stockSummary(row) {
+  return `总${row.total_stock || 0} / 可租${row.available_stock || 0} / 保养${row.maintenance_stock || 0} / 已租${row.rented_stock || 0}`
+}
+
 async function fetchData() {
   loading.value = true
   try {
@@ -179,6 +183,9 @@ onMounted(fetchData)
         <el-table-column label="押金" width="80">
           <template #default="{ row }">¥{{ row.deposit || 0 }}</template>
         </el-table-column>
+        <el-table-column label="库存" min-width="180">
+          <template #default="{ row }">{{ stockSummary(row) }}</template>
+        </el-table-column>
         <el-table-column label="状态" width="90">
           <template #default="{ row }">
             <el-tag :type="statusMap[row.status]?.type">{{ statusMap[row.status]?.text || row.status }}</el-tag>
@@ -301,6 +308,10 @@ onMounted(fetchData)
           <el-descriptions-item label="日租金">¥{{ detailRow.price_per_day }}</el-descriptions-item>
           <el-descriptions-item label="亩租金">¥{{ detailRow.price_per_mu }}</el-descriptions-item>
           <el-descriptions-item label="押金">¥{{ detailRow.deposit || 0 }}</el-descriptions-item>
+          <el-descriptions-item label="总库存">{{ detailRow.total_stock || 0 }} 台</el-descriptions-item>
+          <el-descriptions-item label="可租库存">{{ detailRow.available_stock || 0 }} 台</el-descriptions-item>
+          <el-descriptions-item label="保养占用">{{ detailRow.maintenance_stock || 0 }} 台</el-descriptions-item>
+          <el-descriptions-item label="已租库存">{{ detailRow.rented_stock || 0 }} 台</el-descriptions-item>
           <el-descriptions-item label="起租天数">{{ detailRow.min_rent_days || 1 }} 天</el-descriptions-item>
           <el-descriptions-item label="起租面积">{{ detailRow.min_rent_area || 0 }} 亩</el-descriptions-item>
           <el-descriptions-item label="日作业能力">{{ detailRow.daily_capacity || 0 }} 亩/天</el-descriptions-item>

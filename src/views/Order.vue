@@ -53,7 +53,7 @@ function handlePageChange(page) {
 
 async function handleConfirm(row) {
   try {
-    await ElMessageBox.confirm(`确认订单 ${row.order_no}？确认后农机将变为出租状态。`, '确认订单', { type: 'info' })
+    await ElMessageBox.confirm(`确认订单 ${row.order_no}？本次将占用 ${row.quantity || 1} 台库存。`, '确认订单', { type: 'info' })
     await confirmOrder(row.id)
     ElMessage.success('订单已确认')
     fetchData()
@@ -81,7 +81,7 @@ async function handleReturn(row) {
 async function handleApproveOperator(row) {
   try {
     await ElMessageBox.confirm(
-      `批准用户追加操作员 ${row.operator_request_days} 天？\n费用增加 ¥${row.operator_request_days * 200}` +
+      `批准用户追加操作员 ${row.operator_request_days} 天？\n费用增加 ¥${row.operator_request_days * 200 * (row.quantity || 1)}` +
         (row.need_operator ? `\n当前已有 ${row.operator_days} 天，追加后共 ${row.operator_days + row.operator_request_days} 天` : ''),
       '批准追加操作员',
       { type: 'info' }
@@ -129,6 +129,9 @@ onMounted(fetchData)
         </el-table-column>
         <el-table-column label="农机" min-width="120" show-overflow-tooltip>
           <template #default="{ row }">{{ row.machinery_name || 'ID:' + row.machinery_id }}</template>
+        </el-table-column>
+        <el-table-column label="数量" width="70">
+          <template #default="{ row }">{{ row.quantity || 1 }} 台</template>
         </el-table-column>
         <el-table-column label="计价" width="70">
           <template #default="{ row }">{{ pricingModeMap[row.pricing_mode] || row.pricing_mode }}</template>

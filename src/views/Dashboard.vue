@@ -58,9 +58,9 @@ const totalMachinery = () => stats.value.available + stats.value.rented + stats.
       <el-col :span="6">
         <el-card shadow="hover" class="stat-card stat-green">
           <div class="stat-number">{{ totalMachinery() }}</div>
-          <div class="stat-label">农机总数</div>
+          <div class="stat-label">农机库存</div>
           <div class="stat-detail">
-            空闲 {{ stats.available }} / 出租 {{ stats.rented }} / 保养 {{ stats.maintenance }}
+            可租 {{ stats.available }} / 已租 {{ stats.rented }} / 保养 {{ stats.maintenance }}
           </div>
         </el-card>
       </el-col>
